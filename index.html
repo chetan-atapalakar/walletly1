@@ -132,6 +132,147 @@ header{background:rgba(255,255,255,.48);border-bottom:1px solid var(--glass-stro
 .walk-card{padding:var(--space-3)}
 @media(prefers-reduced-transparency:reduce){#app,header,.comp,.tool,.ico,.mdl,.sug,.sheet>div,.sheet.dr aside,.auth-card,.walk-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:#f4f8fc}}
 
+
+/* Walletly quality system — final application-wide enforcement */
+:root{
+  color-scheme:light;
+  --bg:#edf4fb;
+  --fg:#17283a;
+  --mut:#64788d;
+  --line:rgba(91,121,150,.18);
+  --card:rgba(255,255,255,.56);
+  --ac:#1d4969;
+  --pri:#193f5d;
+  --onpri:#fff;
+  --space-1:8px;
+  --space-2:16px;
+  --space-3:24px;
+  --space-4:32px;
+  --space-5:40px;
+  --type-xs:12px;
+  --type-sm:14px;
+  --type-lg:18px;
+  --type-xl:30px;
+  --glass-1:rgba(255,255,255,.38);
+  --glass-2:rgba(255,255,255,.58);
+  --glass-3:rgba(255,255,255,.78);
+  --glass-stroke:rgba(255,255,255,.78);
+  --glass-shadow:0 16px 40px rgba(33,67,98,.10),inset 0 1px rgba(255,255,255,.86);
+}
+html,body{background:var(--bg);color:var(--fg)}
+body{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(91,190,238,.28),transparent 36%),
+    radial-gradient(ellipse at 96% 28%,rgba(165,157,245,.20),transparent 34%),
+    radial-gradient(ellipse at 48% 100%,rgba(121,190,225,.13),transparent 42%),
+    linear-gradient(145deg,#edf5fc 0%,#f7faff 48%,#eaf2fa 100%);
+  background-attachment:fixed;
+  font-size:var(--type-sm);
+}
+/* Exactly four text sizes: 12 / 14 / 18 / 30 px. Inline legacy sizes are normalized too. */
+#app *{font-size:var(--type-sm)!important}
+#app h1,#app h2,#app h2.serif,#app .auth-title,#app .walk-title{
+  font-size:var(--type-xl)!important;
+  line-height:1.12;
+  letter-spacing:-.045em;
+}
+#app .serif:not(h1):not(h2){font-size:var(--type-lg)!important;letter-spacing:-.035em}
+#app h3,#app .mut,#app .auth-kicker,#app .auth-label,#app .auth-copy,
+#app .auth-foot,#app .walk-kicker,#app .walk-copy,#app .walk-tip,
+#app .auth-error,#app .tag,#app .user-pill,.brand{
+  font-size:var(--type-xs)!important;
+}
+#app body{font-size:var(--type-sm)}
+/* Consistent 8-point layout rhythm */
+#app header{min-height:64px;padding:8px 16px;gap:16px}
+#app main{padding:16px 24px 24px}
+#app h2{margin:8px 0 24px}
+#app h3{margin:24px 0 8px;letter-spacing:.10em}
+#app .row{min-height:56px;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+#app .ico{width:40px;height:40px;border-radius:16px}
+#app .ib{width:48px;height:48px}
+#app .cb{width:24px;height:24px;border-radius:8px}
+#app .tool{margin-top:8px;padding:16px;border-radius:20px}
+#app .comp{margin:0 16px 16px;padding:8px 16px 8px 24px;border-radius:24px}
+#app .comp input.t{height:48px}
+#app .in,#app .auth-input{height:48px;padding:0 16px;border-radius:16px}
+#app .btn,#app .newc,#app .walk-next,#app .auth-submit{min-height:48px;border-radius:16px;padding-left:16px;padding-right:16px}
+#app .seg{padding:4px;border-radius:20px}
+#app .seg button{min-height:40px;border-radius:16px}
+#app .sug{min-height:48px;padding:0 16px;border-radius:24px;margin:0 8px 8px 0}
+#app .tag{min-height:32px;padding:0 8px 0 12px;border-radius:16px}
+#app .bar{height:8px;border-radius:8px}
+#app .sheet>div{padding:8px 24px 32px;border-radius:28px 28px 0 0}
+#app .sheet.dr aside{gap:8px;padding:24px 16px}
+#app .nv{height:48px;padding:0 16px;border-radius:16px}
+/* Ambient-light canvas and visibly separated glass layers */
+#app{
+  position:relative;
+  isolation:isolate;
+  background:rgba(255,255,255,.24);
+  border-left:1px solid rgba(255,255,255,.72);
+  border-right:1px solid rgba(255,255,255,.72);
+  box-shadow:0 0 64px rgba(57,111,151,.09);
+  backdrop-filter:blur(24px) saturate(135%);
+  -webkit-backdrop-filter:blur(24px) saturate(135%);
+}
+#app header{
+  background:rgba(255,255,255,.52);
+  border-bottom:1px solid rgba(255,255,255,.82);
+  box-shadow:0 8px 24px rgba(36,72,104,.05);
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+#app .comp,#app main section,#app .auth-card,#app .walk-card{
+  background:var(--glass-2);
+  border:1px solid var(--glass-stroke);
+  box-shadow:var(--glass-shadow);
+  backdrop-filter:blur(26px) saturate(150%);
+  -webkit-backdrop-filter:blur(26px) saturate(150%);
+}
+#app .tool,#app .ico,#app .mdl,#app .sug,#app .user-pill,#app .tag,
+#app .in,#app .auth-input{
+  background:var(--glass-1);
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:0 6px 18px rgba(34,72,105,.05),inset 0 1px rgba(255,255,255,.72);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+}
+#app .me{
+  background:rgba(224,239,250,.72);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 8px 22px rgba(36,76,108,.06);
+}
+#app .sheet>div,#app .sheet.dr aside{
+  background:rgba(247,251,255,.88);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 20px 60px rgba(30,65,96,.16);
+  backdrop-filter:blur(30px) saturate(155%);
+  -webkit-backdrop-filter:blur(30px) saturate(155%);
+}
+#app .btn,#app .ib.p,#app .newc,#app .walk-next,#app .auth-submit{
+  box-shadow:0 10px 24px rgba(32,103,149,.18);
+}
+#app button:focus-visible,#app input:focus-visible{
+  outline:3px solid rgba(46,151,211,.35);
+  outline-offset:3px;
+}
+#app button:hover{filter:brightness(.985)}
+#app .in:focus,#app .auth-input:focus{
+  border-color:rgba(53,151,205,.58);
+  box-shadow:0 0 0 4px rgba(53,151,205,.11),inset 0 1px rgba(255,255,255,.8);
+}
+@media(max-width:380px){
+  #app main{padding-left:16px;padding-right:16px}
+  #app h1,#app h2,#app h2.serif,#app .auth-title,#app .walk-title{font-size:var(--type-xl)!important}
+}
+@media(prefers-reduced-transparency:reduce){
+  #app,#app header,#app .comp,#app main section,#app .tool,#app .ico,#app .mdl,
+  #app .sug,#app .sheet>div,#app .sheet.dr aside,#app .auth-card,#app .walk-card{
+    backdrop-filter:none;-webkit-backdrop-filter:none;background:#f3f7fb;
+  }
+}
+
 </style>
 </head>
 <body>
